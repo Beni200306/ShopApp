@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
+using ShopApp.Pages;
+using ShopApp.ViewModels;
 
 namespace ShopApp
 {
@@ -14,6 +16,8 @@ namespace ShopApp
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+            builder.Services.AddTransient<ProductsPage>();
+            builder.Services.AddTransient<ProductsViewModel>();
 
 #if DEBUG
     		builder.Logging.AddDebug();

@@ -11,7 +11,7 @@ namespace ShopApp.ViewModels
 {
     public class ProductsViewModel:ObservableObject
     {
-        ObservableCollection<Product> Products { get; set; }
+        public ObservableCollection<Product> Products { get; set; }
         public ProductsViewModel()
         {
             Products = new ObservableCollection<Product>();
