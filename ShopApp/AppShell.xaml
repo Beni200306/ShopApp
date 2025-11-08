@@ -3,13 +3,19 @@
     x:Class="ShopApp.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ShopApp"
+    xmlns:pages="clr-namespace:ShopApp.Pages"
     Shell.FlyoutBehavior="Disabled"
     Title="ShopApp">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <ShellContent Title="ProductPage"
+                  ContentTemplate="{DataTemplate pages:ProductsPage}"
+                  Route="Productpage"></ShellContent>
+    <ShellContent Title="ProductEditPage"
+                  Route="ProductEditPage"
+                  ContentTemplate="{DataTemplate pages:ProductEditPage}"></ShellContent>
+    <ShellContent Title="ProductDetailsPage"
+                  Route="ProductDetailsPage"
+                  ContentTemplate="{DataTemplate pages:ProductDetailsPage}"></ShellContent>
+    
 
 </Shell>
