@@ -23,17 +23,30 @@ namespace ShopApp.ViewModels
         public ProductsViewModel(IProductsDatabase db)
         {
             this.db = db;
+            Products = new ObservableCollection<Product>();
         }
 
 
         [RelayCommand]
         public void Delete()
         {
-            
+            db.DeleteProductAsync(SelectedProduct);
+            this.Products.Remove(SelectedProduct);
+            SelectedProduct = null;
         }
-        public void AddProduct(Product p)
+
+        [RelayCommand]
+        public async void Edit()
         {
-            
+            ;
+            if (SelectedProduct is not null)
+            {
+                var param = new ShellNavigationQueryParameters { 
+                    { "Product", SelectedProduct}
+            };
+
+                await Shell.Current.GoToAsync("//TabBar/AddNew/ProductEditPage", param);
+            }         
         }
 
         public async Task InitAsync()

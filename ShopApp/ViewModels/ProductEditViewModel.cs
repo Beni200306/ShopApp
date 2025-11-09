@@ -10,25 +10,35 @@ using System.Threading.Tasks;
 
 namespace ShopApp.ViewModels
 {
+    [QueryProperty(nameof(EditedProduct), "Product")]
     public partial class ProductEditViewModel:ObservableObject
     {
-        ProductService ps;
+        IProductsDatabase db;
 
 
         [ObservableProperty]
         Product editedProduct;
 
-        public ProductEditViewModel(ProductService ps)
+        public ProductEditViewModel(IProductsDatabase db)
         {
-            this.ps = ps;
+            this.db = db;
             EditedProduct = new Product();
         }
 
         [RelayCommand]
         public void Add()
-        {            
+        {
             if (EditedProduct is not null)
-            { ps.Add(EditedProduct); }
+            {
+                if (EditedProduct.Id==0)
+                {
+                    db.CreateProductAsync(editedProduct);
+                }
+                else
+                {
+                    db.UpdateProductAsync(editedProduct);
+                }
+            }
             EditedProduct = new Product();
         }
         [RelayCommand]

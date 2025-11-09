@@ -15,8 +15,8 @@
             <Entry Placeholder="ImgPath" Text="{Binding EditedProduct.ImageFile}" Grid.Row="2" ></Entry>
         </Grid>
         <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
-            <Button Text="Add" Command="{Binding AddCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Green"></Button>
-            <Button Text="Cancel" Command="{Binding CancelCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Crimson"></Button>
+            <Button Text="Save" Command="{Binding AddCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Green"></Button>
+            <Button Text="Clear" Command="{Binding CancelCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Crimson"></Button>
 
         </HorizontalStackLayout>
         

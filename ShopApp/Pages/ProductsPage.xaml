@@ -12,13 +12,13 @@
         
         <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
             <!--<Button Text="Create" BackgroundColor="Green" FontSize="14" Margin="20" Clicked="CreateOnClick"></Button>-->
-            <Button Text="Update" BackgroundColor="Orange" FontSize="14" Margin="20"></Button>
+            <Button Text="Update" BackgroundColor="Orange" FontSize="14" Margin="20" Command="{Binding EditCommand}"></Button>
             <Button Text="Delete" BackgroundColor="Crimson" FontSize="14" Margin="20" Command="{Binding DeleteCommand}"></Button>
         </HorizontalStackLayout>
         
         
         <CollectionView ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" SelectionMode="Single" >
-            <CollectionView.ItemTemplate >
+            <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="model:Product">
                     <Grid ColumnDefinitions="80,*">
                         <HorizontalStackLayout Spacing="10" Grid.Column="1">
