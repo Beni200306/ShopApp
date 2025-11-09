@@ -26,10 +26,14 @@ namespace ShopApp.ViewModels
 
         [RelayCommand]
         public void Add()
-        {
-            ;
+        {            
             if (EditedProduct is not null)
-            { ps.products.Add(EditedProduct); }
+            { ps.Add(EditedProduct); }
+            EditedProduct = new Product();
+        }
+        [RelayCommand]
+        public void Cancel()
+        {
             EditedProduct = new Product();
         }
 

@@ -24,7 +24,9 @@ namespace ShopApp
             builder.Services.AddTransient<ProductEditViewModel>();
             builder.Services.AddTransient<ProductDetailsPage>();
 
-            builder.Services.AddSingleton<ProductService>();
+            //builder.Services.AddSingleton<ProductService>();
+            builder.Services.AddSingleton<IProductsDatabase, ProductsDatabase>();
+
 
 #if DEBUG
     		builder.Logging.AddDebug();

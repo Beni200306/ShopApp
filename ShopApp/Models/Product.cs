@@ -1,4 +1,5 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using SQLite;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,16 +11,18 @@ namespace ShopApp.Models
     public partial class Product:ObservableObject
     {
         [ObservableProperty]
+        [property: PrimaryKey]
+        [property: AutoIncrement]
         int id;
         [ObservableProperty]
-        string name;
+        string? name;
         [ObservableProperty]
-        string description;
+        string? description;
         [ObservableProperty]
         int price;
         [ObservableProperty]
         int quantity;
         [ObservableProperty]
-        string imageFile;
+        string? imageFile;
     }
 }

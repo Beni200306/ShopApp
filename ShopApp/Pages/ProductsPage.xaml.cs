@@ -4,14 +4,16 @@ namespace ShopApp.Pages;
 
 public partial class ProductsPage : ContentPage
 {
-	public ProductsPage(ProductsViewModel vm)
+    ProductsViewModel vm;
+    public ProductsPage(ProductsViewModel vm)
 	{
 		InitializeComponent();
 		BindingContext = vm;
+        this.vm = vm;
 	}
-	
-    public void OnLoad(object sender, EventArgs e)
+
+    public async void OnLoad(object sender, EventArgs e)
     {
-         (BindingContext as ProductsViewModel).Init();
+        await vm.InitAsync();
     }
 }

@@ -4,19 +4,21 @@
              xmlns:vm="clr-namespace:ShopApp.ViewModels"
              x:DataType="vm:ProductEditViewModel"
              x:Class="ShopApp.Pages.ProductEditPage"
-             Title="Product Edit Page"
-             >
+             Title="Product Edit Page">
     
     <VerticalStackLayout>
-        <Grid RowDefinitions="50,50,50" ColumnDefinitions="*,*" >
+        <Grid RowDefinitions="50,50,50" ColumnDefinitions="*,*" Margin="15">
             <Entry Placeholder="name" Text="{Binding EditedProduct.Name}"></Entry>
             <Entry Placeholder="Description" Text="{Binding EditedProduct.Description}" Grid.Column="1"></Entry>
             <Entry Placeholder="Price" Text="{Binding EditedProduct.Price}" Keyboard="Numeric" Grid.Row="1"></Entry>
             <Entry Placeholder="Quantity" Text="{Binding EditedProduct.Quantity}" Keyboard="Numeric" Grid.Column="1" Grid.Row="1"></Entry>
             <Entry Placeholder="ImgPath" Text="{Binding EditedProduct.ImageFile}" Grid.Row="2" ></Entry>
         </Grid>
-        
-        <Button Text="Add" Command="{Binding AddCommand}" BackgroundColor="Crimson"></Button>
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+            <Button Text="Add" Command="{Binding AddCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Green"></Button>
+            <Button Text="Cancel" Command="{Binding CancelCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Crimson"></Button>
+
+        </HorizontalStackLayout>
         
     </VerticalStackLayout>
 </ContentPage>

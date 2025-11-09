@@ -14,35 +14,33 @@ namespace ShopApp.ViewModels
     public partial class ProductsViewModel:ObservableObject
     {
         public ObservableCollection<Product> Products { get; set; }
+        
         [ObservableProperty]
         Product selectedProduct;
 
-        ProductService ps;
+        IProductsDatabase db;
 
-        public ProductsViewModel(ProductService ps)
+        public ProductsViewModel(IProductsDatabase db)
         {
-            Products = new ObservableCollection<Product>();
-            this.ps = ps;
-            foreach (Product item in ps.products)
-            {
-                Products.Add(item);
-            }
+            this.db = db;
         }
+
+
         [RelayCommand]
         public void Delete()
         {
-            if (SelectedProduct is not null)
-            {
-                Products.Remove(SelectedProduct);
-            }
+            
         }
-        public void Init()
+        public void AddProduct(Product p)
         {
-            Products = new ObservableCollection<Product>();
-            foreach (Product item in ps.products)
-            {
-                Products.Add(item);
-            }
+            
+        }
+
+        public async Task InitAsync()
+        {
+            this.Products.Clear();
+            var products = await db.GetProductsAsync();
+            products.ForEach(p => this.Products.Add(p));
         }
     }
 }

@@ -16,8 +16,14 @@ namespace ShopApp.Data
             this.products.Add(new Product() { Name = "asd", Price=1500 });
             this.products.Add(new Product() { Name = "asddd", Price=15000 });
         }
+        public event Action<Product> ItemAdded;
 
         public List<Product> products { get; set; }
 
+        public void Add(Product p)
+        {
+            products.Add(p);
+            ItemAdded?.Invoke(p);
+        }
     }
 }
