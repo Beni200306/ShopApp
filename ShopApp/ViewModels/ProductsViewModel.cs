@@ -13,12 +13,12 @@ namespace ShopApp.ViewModels
 {
     public partial class ProductsViewModel:ObservableObject
     {
+        IProductsDatabase db;
         public ObservableCollection<Product> Products { get; set; }
         
         [ObservableProperty]
         Product selectedProduct;
 
-        IProductsDatabase db;
 
         public ProductsViewModel(IProductsDatabase db)
         {

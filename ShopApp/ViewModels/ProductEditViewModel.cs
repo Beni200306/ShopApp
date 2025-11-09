@@ -32,11 +32,11 @@ namespace ShopApp.ViewModels
             {
                 if (EditedProduct.Id==0)
                 {
-                    db.CreateProductAsync(editedProduct);
+                    db.CreateProductAsync(EditedProduct);
                 }
                 else
                 {
-                    db.UpdateProductAsync(editedProduct);
+                    db.UpdateProductAsync(EditedProduct);
                 }
             }
             EditedProduct = new Product();
