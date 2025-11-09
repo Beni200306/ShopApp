@@ -7,15 +7,22 @@
     Shell.FlyoutBehavior="Disabled"
     Title="ShopApp">
 
-    <ShellContent Title="ProductPage"
-                  ContentTemplate="{DataTemplate pages:ProductsPage}"
-                  Route="Productpage"></ShellContent>
-    <ShellContent Title="ProductEditPage"
-                  Route="ProductEditPage"
-                  ContentTemplate="{DataTemplate pages:ProductEditPage}"></ShellContent>
+    <TabBar Route="TabBar">
+        <Tab Route="MainPage" Title="Main page">
+            <ShellContent Title="ProductPage"
+                ContentTemplate="{DataTemplate pages:ProductsPage}"
+                Route="Productpage"></ShellContent>
+        </Tab>
+        <Tab Route="AddNew" Title="Add new product">
+            <ShellContent Title="ProductEditPage"
+                Route="ProductEditPage"
+                ContentTemplate="{DataTemplate pages:ProductEditPage}"></ShellContent>
+            </Tab>
+        
+
+    </TabBar>
     <ShellContent Title="ProductDetailsPage"
-                  Route="ProductDetailsPage"
-                  ContentTemplate="{DataTemplate pages:ProductDetailsPage}"></ShellContent>
-    
+        Route="ProductDetailsPage"
+        ContentTemplate="{DataTemplate pages:ProductDetailsPage}"></ShellContent>
 
 </Shell>

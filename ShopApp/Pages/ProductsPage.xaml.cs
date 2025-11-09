@@ -9,4 +9,9 @@ public partial class ProductsPage : ContentPage
 		InitializeComponent();
 		BindingContext = vm;
 	}
+	
+    public void OnLoad(object sender, EventArgs e)
+    {
+         (BindingContext as ProductsViewModel).Init();
+    }
 }

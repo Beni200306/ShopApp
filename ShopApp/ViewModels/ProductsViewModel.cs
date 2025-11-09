@@ -1,4 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using ShopApp.Data;
 using ShopApp.Models;
 using System;
 using System.Collections.Generic;
@@ -9,14 +11,38 @@ using System.Threading.Tasks;
 
 namespace ShopApp.ViewModels
 {
-    public class ProductsViewModel:ObservableObject
+    public partial class ProductsViewModel:ObservableObject
     {
         public ObservableCollection<Product> Products { get; set; }
-        public ProductsViewModel()
+        [ObservableProperty]
+        Product selectedProduct;
+
+        ProductService ps;
+
+        public ProductsViewModel(ProductService ps)
         {
             Products = new ObservableCollection<Product>();
-            Products.Add(new Product() { Name="Próba", Price=1500});
-            Products.Add(new Product() { Name="Próba2", Price=2300});
+            this.ps = ps;
+            foreach (Product item in ps.products)
+            {
+                Products.Add(item);
+            }
+        }
+        [RelayCommand]
+        public void Delete()
+        {
+            if (SelectedProduct is not null)
+            {
+                Products.Remove(SelectedProduct);
+            }
+        }
+        public void Init()
+        {
+            Products = new ObservableCollection<Product>();
+            foreach (Product item in ps.products)
+            {
+                Products.Add(item);
+            }
         }
     }
 }

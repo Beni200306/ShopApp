@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using ShopApp.Data;
 using ShopApp.Pages;
 using ShopApp.ViewModels;
 
@@ -18,6 +19,12 @@ namespace ShopApp
                 });
             builder.Services.AddTransient<ProductsPage>();
             builder.Services.AddTransient<ProductsViewModel>();
+
+            builder.Services.AddTransient<ProductEditPage>();
+            builder.Services.AddTransient<ProductEditViewModel>();
+            builder.Services.AddTransient<ProductDetailsPage>();
+
+            builder.Services.AddSingleton<ProductService>();
 
 #if DEBUG
     		builder.Logging.AddDebug();
