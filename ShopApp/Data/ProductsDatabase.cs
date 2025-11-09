@@ -10,8 +10,8 @@ namespace ShopApp.Data
 {
     public class ProductsDatabase : IProductsDatabase
     {
-        SQLite.SQLiteOpenFlags Flags =
-        SQLite.SQLiteOpenFlags.ReadWrite|SQLite.SQLiteOpenFlags.Create;
+        SQLiteOpenFlags Flags =
+        SQLiteOpenFlags.ReadWrite|SQLiteOpenFlags.Create;
 
         string databasePath =
             Path.Combine(FileSystem.Current.AppDataDirectory, "products.db3");

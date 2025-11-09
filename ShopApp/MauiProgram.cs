@@ -22,9 +22,11 @@ namespace ShopApp
 
             builder.Services.AddTransient<ProductEditPage>();
             builder.Services.AddTransient<ProductEditViewModel>();
-            builder.Services.AddTransient<ProductDetailsPage>();
 
-            builder.Services.AddSingleton<ProductService>();
+            builder.Services.AddTransient<ProductDetailsPage>();
+            builder.Services.AddTransient<ProductDetailsViewModel>();
+
+            //builder.Services.AddSingleton<ProductService>();
             builder.Services.AddSingleton<IProductsDatabase, ProductsDatabase>();
 
 

@@ -38,22 +38,35 @@ namespace ShopApp.ViewModels
         [RelayCommand]
         public async void Edit()
         {
-            ;
+            
             if (SelectedProduct is not null)
             {
                 var param = new ShellNavigationQueryParameters { 
-                    { "Product", SelectedProduct}
-            };
+                    { "Product", SelectedProduct}};
 
                 await Shell.Current.GoToAsync("//TabBar/AddNew/ProductEditPage", param);
             }         
         }
 
+        [RelayCommand]
+        public void Details()
+        {
+            if (SelectedProduct is not null)
+            {
+                var param = new ShellNavigationQueryParameters
+                {
+                    { "Product", SelectedProduct}
+                };
+                Shell.Current.GoToAsync("//ProductDetailsPage", param);
+            }
+        }
         public async Task InitAsync()
         {
             this.Products.Clear();
             var products = await db.GetProductsAsync();
             products.ForEach(p => this.Products.Add(p));
         }
+
+
     }
 }
