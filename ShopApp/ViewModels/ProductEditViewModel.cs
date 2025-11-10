@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using ShopApp.Data;
 using ShopApp.Models;
 using System;
@@ -15,7 +16,6 @@ namespace ShopApp.ViewModels
     {
         IProductsDatabase db;
 
-
         [ObservableProperty]
         Product editedProduct;
 
@@ -28,6 +28,16 @@ namespace ShopApp.ViewModels
         [RelayCommand]
         public void Add()
         {
+            if (EditedProduct.Name is null
+                || EditedProduct.Description is null
+                || EditedProduct.Price==0
+                || EditedProduct.Quantity==0)
+            {
+                WeakReferenceMessenger.Default.Send("Töltse ki az összes mezőt");
+                return;
+            }
+
+
             if (EditedProduct is not null)
             {
                 if (EditedProduct.Id==0)

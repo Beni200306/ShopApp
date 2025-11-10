@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using ShopApp.Data;
 using ShopApp.Models;
 using System;
@@ -30,6 +31,11 @@ namespace ShopApp.ViewModels
         [RelayCommand]
         public void Delete()
         {
+            if (SelectedProduct is null)
+            {
+                WeakReferenceMessenger.Default.Send("Válaszd ki a törölni kívánt terméket.");
+                return;
+            }
             db.DeleteProductAsync(SelectedProduct);
             this.Products.Remove(SelectedProduct);
             SelectedProduct = null;
@@ -45,7 +51,11 @@ namespace ShopApp.ViewModels
                     { "Product", SelectedProduct}};
 
                 await Shell.Current.GoToAsync("//TabBar/AddNew/ProductEditPage", param);
-            }         
+            }
+            else
+            {
+                WeakReferenceMessenger.Default.Send("Válaszd ki a módosítani kívánt terméket.");
+            }
         }
 
         [RelayCommand]
@@ -58,6 +68,10 @@ namespace ShopApp.ViewModels
                     { "Product", SelectedProduct}
                 };
                 Shell.Current.GoToAsync("//ProductDetailsPage", param);
+            }
+            else
+            {
+                WeakReferenceMessenger.Default.Send("Válassz ki egy terméket.");
             }
         }
         public async Task InitAsync()

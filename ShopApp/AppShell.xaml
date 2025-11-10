@@ -8,12 +8,12 @@
     Title="ShopApp">
 
     <TabBar Route="TabBar">
-        <Tab Route="MainPage" Title="Main page">
+        <Tab Route="MainPage" Title="Főoldal">
             <ShellContent Title="ProductPage"
                 ContentTemplate="{DataTemplate pages:ProductsPage}"
                 Route="Productpage"></ShellContent>
         </Tab>
-        <Tab Route="AddNew" Title="Add new product">
+        <Tab Route="AddNew" Title="Új termék hozzáadása">
             <ShellContent Title="ProductEditPage"
                 Route="ProductEditPage"
                 ContentTemplate="{DataTemplate pages:ProductEditPage}"></ShellContent>

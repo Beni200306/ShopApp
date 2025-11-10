@@ -13,8 +13,8 @@
             <Label Text="{Binding Product.Description}" FontSize="16"/>
             <Label Text="{Binding Product.Price, StringFormat='Ár: {0}Ft'}" FontSize="16"/>
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="40" Margin="30">
-                <Button Text="Szerkesztés" HorizontalOptions="Center" FontSize="Medium" Command="{Binding EditCommand}"/>
                 <Button Text="Kezdőlap" HorizontalOptions="Center" FontSize="Medium" Command="{Binding MainPageCommand}"/>
+                <Button Text="Szerkesztés" HorizontalOptions="Center" FontSize="Medium" Command="{Binding EditCommand}"/>
             </HorizontalStackLayout>
         </StackLayout>
     </VerticalStackLayout>
