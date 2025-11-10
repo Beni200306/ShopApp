@@ -12,7 +12,6 @@
 
             <Frame BackgroundColor="White"
                    CornerRadius="16"
-                   HasShadow="True"
                    Padding="20">
 
                 <VerticalStackLayout Spacing="15" HorizontalOptions="Center">

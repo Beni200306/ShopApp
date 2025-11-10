@@ -76,6 +76,30 @@ namespace ShopApp.ViewModels
             
             }
         }
+        [RelayCommand]
+        public async void TakePhoto()
+        {
+            if (!MediaPicker.Default.IsCaptureSupported)
+            {
+                return;
+            }
+            
+            var photo = await MediaPicker.Default.CapturePhotoAsync();
+
+            if (photo is not null)
+            {
+                var path = Path.Combine(FileSystem.Current.AppDataDirectory, EditedProduct.Name + "_" + photo.FileName);
+
+                if (!File.Exists(path))
+                {
+                    using Stream stream = await photo.OpenReadAsync();
+                    using FileStream fs = File.OpenWrite(path);
+                    await stream.CopyToAsync(fs);
+                }
+                EditedProduct.ImageFile = path;
+
+            }
+        }
 
     }
 }

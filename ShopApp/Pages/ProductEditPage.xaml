@@ -15,7 +15,7 @@
                    HasShadow="True"
                    Padding="20">
 
-                <VerticalStackLayout Spacing="15">
+                <VerticalStackLayout Spacing="10">
 
                     <Label Text="Termék neve"
                            FontAttributes="Bold"
@@ -24,7 +24,6 @@
                     <Entry Text="{Binding EditedProduct.Name}"
                            FontSize="18"
                            TextColor="#111827"
-                           PlaceholderColor="#9CA3AF"
                            BackgroundColor="#F3F4F6"
                            HeightRequest="45"/>
 
@@ -39,7 +38,6 @@
                                    Keyboard="Numeric"
                                    FontSize="18"
                                    TextColor="#111827"
-                                   PlaceholderColor="#9CA3AF"
                                    BackgroundColor="#F3F4F6"
                                    HeightRequest="45" />
                         </VerticalStackLayout>
@@ -53,7 +51,6 @@
                                    Keyboard="Numeric"
                                    FontSize="18"
                                    TextColor="#111827"
-                                   PlaceholderColor="#9CA3AF"
                                    BackgroundColor="#F3F4F6"
                                    HeightRequest="45" />
                         </VerticalStackLayout>
@@ -68,7 +65,6 @@
                     <Editor Text="{Binding EditedProduct.Description}"
                             FontSize="16"
                             TextColor="#111827"
-                            PlaceholderColor="#9CA3AF"
                             BackgroundColor="#F3F4F6"
                             AutoSize="TextChanges"
                             HeightRequest="150" />
@@ -76,16 +72,30 @@
                 </VerticalStackLayout>
             </Frame>
 
-            <Button Text="Kép kiválasztása"
-                    Command="{Binding PickPhotoCommand}"
-                    FontAttributes="Bold"
-                    FontSize="18"
-                    TextColor="White"
-                    BackgroundColor="#6366F1"
-                    CornerRadius="10"
-                    Padding="18,10"
-                    WidthRequest="220"
-                    HorizontalOptions="Center"/>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Button Text="Kép kiválasztása"
+                        Command="{Binding PickPhotoCommand}"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="White"
+                        BackgroundColor="#6366F1"
+                        CornerRadius="10"
+                        Padding="18,10"
+                        WidthRequest="180"
+                        HorizontalOptions="Center"/>
+
+                <Button Text="Fénykép készítése"
+                        Command="{Binding TakePhotoCommand}"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="White"
+                        BackgroundColor="#3B82F6"
+                        CornerRadius="10"
+                        Padding="18,10"
+                        WidthRequest="180"
+                        HorizontalOptions="Center"/>
+            </HorizontalStackLayout>
+
 
             <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
                 <Button Text="Mentés"
