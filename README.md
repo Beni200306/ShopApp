@@ -1,4 +1,3 @@
 # ShopApp Mobilprog féléves
 
-Benkó Benedek
-ADYMTY
+# Benkó Benedek ADYMTY
