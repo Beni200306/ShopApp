@@ -4,22 +4,111 @@
              xmlns:vm="clr-namespace:ShopApp.ViewModels"
              x:DataType="vm:ProductEditViewModel"
              x:Class="ShopApp.Pages.ProductEditPage"
-             Title="Szerkesztés">
-    
-    <VerticalStackLayout>
-        <Grid RowDefinitions="50,50,80" ColumnDefinitions="*,*" Margin="20">
-            <Entry Placeholder="Név" Text="{Binding EditedProduct.Name}" Grid.ColumnSpan="2"></Entry>
-            <Entry Placeholder="Ár" Text="{Binding EditedProduct.Price}" Keyboard="Numeric" Grid.Row="1"></Entry>
-            <Entry Placeholder="Darab" Text="{Binding EditedProduct.Quantity}" Keyboard="Numeric" Grid.Column="1" Grid.Row="1"></Entry>
-            <Editor Placeholder="Leírás" Text="{Binding EditedProduct.Description}" Grid.ColumnSpan="2" Grid.Row="2"></Editor>
-            
-        </Grid>
-        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20" Margin="15">
-            <Button Text="Save" Command="{Binding AddCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="MediumSeaGreen"></Button>
-            <Button Text="Clear" Command="{Binding CancelCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="MediumVioletRed"></Button>
-            
-        </HorizontalStackLayout>
-        <Button Text="Pick photo" Command="{Binding PickPhotoCommand}" FontSize="20" WidthRequest="220" HorizontalOptions="Center" BackgroundColor="MediumPurple"></Button>
+             Title="Termék szerkesztése"
+             BackgroundColor="#F9FAFB">
 
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="25" Spacing="25" VerticalOptions="Center">
+
+            <Frame BackgroundColor="White"
+                   CornerRadius="16"
+                   HasShadow="True"
+                   Padding="20">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Termék neve"
+                           FontAttributes="Bold"
+                           TextColor="#374151"
+                           FontSize="16"/>
+                    <Entry Text="{Binding EditedProduct.Name}"
+                           FontSize="18"
+                           TextColor="#111827"
+                           PlaceholderColor="#9CA3AF"
+                           BackgroundColor="#F3F4F6"
+                           HeightRequest="45"/>
+
+                    <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
+
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Ár (Ft)"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151"
+                                   FontSize="16"/>
+                            <Entry Text="{Binding EditedProduct.Price}"
+                                   Keyboard="Numeric"
+                                   FontSize="18"
+                                   TextColor="#111827"
+                                   PlaceholderColor="#9CA3AF"
+                                   BackgroundColor="#F3F4F6"
+                                   HeightRequest="45" />
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout HorizontalOptions="Center">
+                            <Label Text="Darab"
+                                   FontAttributes="Bold"
+                                   TextColor="#374151"
+                                   FontSize="16"/>
+                            <Entry Text="{Binding EditedProduct.Quantity}"
+                                   Keyboard="Numeric"
+                                   FontSize="18"
+                                   TextColor="#111827"
+                                   PlaceholderColor="#9CA3AF"
+                                   BackgroundColor="#F3F4F6"
+                                   HeightRequest="45" />
+                        </VerticalStackLayout>
+
+                    </HorizontalStackLayout>
+
+                    <Label Text="Leírás"
+                           FontAttributes="Bold"
+                           TextColor="#374151"
+                           FontSize="16"
+                           Margin="0,10,0,0"/>
+                    <Editor Text="{Binding EditedProduct.Description}"
+                            FontSize="16"
+                            TextColor="#111827"
+                            PlaceholderColor="#9CA3AF"
+                            BackgroundColor="#F3F4F6"
+                            AutoSize="TextChanges"
+                            HeightRequest="150" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Kép kiválasztása"
+                    Command="{Binding PickPhotoCommand}"
+                    FontAttributes="Bold"
+                    FontSize="18"
+                    TextColor="White"
+                    BackgroundColor="#6366F1"
+                    CornerRadius="10"
+                    Padding="18,10"
+                    WidthRequest="220"
+                    HorizontalOptions="Center"/>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="15">
+                <Button Text="Mentés"
+                        Command="{Binding AddCommand}"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="White"
+                        BackgroundColor="#10B981"
+                        CornerRadius="10"
+                        Padding="20,10"
+                        WidthRequest="130"/>
+
+                <Button Text="Mégse"
+                        Command="{Binding CancelCommand}"
+                        FontAttributes="Bold"
+                        FontSize="18"
+                        TextColor="White"
+                        BackgroundColor="#EF4444"
+                        CornerRadius="10"
+                        Padding="20,10"
+                        WidthRequest="130"/>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

@@ -55,6 +55,7 @@ namespace ShopApp.ViewModels
         public void Cancel()
         {
             EditedProduct = new Product();
+            Shell.Current.GoToAsync("//TabBar/MainPage/ProductPage");
         }
         [RelayCommand]
         public async void PickPhoto()
