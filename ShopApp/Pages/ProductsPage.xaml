@@ -17,32 +17,46 @@
                Margin="0,5">
             <HorizontalStackLayout Spacing="12"
                                    HorizontalOptions="CenterAndExpand">
-                <Button Text="Részletek"
-                        Command="{Binding DetailsCommand}"
-                        TextColor="White"
-                        BackgroundColor="#10B981"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="110"/>
+                <VerticalStackLayout Spacing="10">
 
-                <Button Text="Szerkesztés"
-                        Command="{Binding EditCommand}"
-                        TextColor="White"
-                        BackgroundColor="#F59E0B"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="110"/>
+                    <Button Text="Részletek"
+                            Command="{Binding DetailsCommand}"
+                            TextColor="White"
+                            BackgroundColor="#10B981"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            Padding="12,6"
+                            WidthRequest="110"/>
 
-                <Button Text="Törlés"
-                        Command="{Binding DeleteCommand}"
-                        TextColor="White"
-                        BackgroundColor="#EF4444"
-                        FontAttributes="Bold"
-                        CornerRadius="8"
-                        Padding="12,6"
-                        WidthRequest="110"/>
+                    <Button Text="Szerkesztés"
+                            Command="{Binding EditCommand}"
+                            TextColor="White"
+                            BackgroundColor="#F59E0B"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            Padding="12,6"
+                            WidthRequest="110"/>        
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="10">
+                    <Button Text="Törlés"
+                         Command="{Binding DeleteCommand}"
+                         TextColor="White"
+                         BackgroundColor="#EF4444"
+                         FontAttributes="Bold"
+                         CornerRadius="8"
+                         Padding="12,6"
+                         WidthRequest="110"/>
+                    <Button Text="Megosztás"
+                         Command="{Binding ShareCommand}"
+                         TextColor="White"
+                         BackgroundColor="#3B82F6"
+                         FontAttributes="Bold"
+                         CornerRadius="8"
+                         Padding="12,6"
+                         WidthRequest="110"/>   
+                </VerticalStackLayout>
+               
             </HorizontalStackLayout>
         </Frame>
 

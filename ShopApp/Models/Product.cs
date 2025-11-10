@@ -24,5 +24,11 @@ namespace ShopApp.Models
         int quantity;
         [ObservableProperty]
         string? imageFile;
+
+        public override string ToString()
+        {
+            return $"Name: {this.name} Description: {this.description}" +
+                $" Price: {this.price} Quantity: {this.quantity}";
+        }
     }
 }

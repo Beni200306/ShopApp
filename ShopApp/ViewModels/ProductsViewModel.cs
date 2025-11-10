@@ -81,6 +81,28 @@ namespace ShopApp.ViewModels
             products.ForEach(p => this.Products.Add(p));
         }
 
+        [RelayCommand]
+        public async Task ShareAsync()
+        {
+            if (SelectedProduct is null)
+            {
+                WeakReferenceMessenger.Default.Send("Válassz ki egy terméket.");
+                return;
+            }
+            if (Connectivity.Current.NetworkAccess == NetworkAccess.Internet)
+            {
+                await Share.Default.RequestAsync(new ShareTextRequest()
+                {
+                    Title = "Share Product",
+                    Text = SelectedProduct.ToString()
+                });
+            }
+            else
+            {
+                WeakReferenceMessenger.Default.Send("Nincs internet kapcsolat");
+            }
+        }
+
 
     }
 }

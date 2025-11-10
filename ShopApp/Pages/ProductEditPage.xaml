@@ -8,7 +8,7 @@
              BackgroundColor="#F9FAFB">
 
     <ScrollView>
-        <VerticalStackLayout Padding="25" Spacing="25" VerticalOptions="Center">
+        <VerticalStackLayout Padding="15" Spacing="15" VerticalOptions="Center">
 
             <Frame BackgroundColor="White"
                    CornerRadius="16"
@@ -80,19 +80,19 @@
                         TextColor="White"
                         BackgroundColor="#6366F1"
                         CornerRadius="10"
-                        Padding="18,10"
-                        WidthRequest="180"
+                        Padding="10,10"
+                        WidthRequest="170"
                         HorizontalOptions="Center"/>
 
-                <Button Text="Fénykép készítése"
+                <Button Text="Kép készítése"
                         Command="{Binding TakePhotoCommand}"
                         FontAttributes="Bold"
                         FontSize="18"
                         TextColor="White"
                         BackgroundColor="#3B82F6"
                         CornerRadius="10"
-                        Padding="18,10"
-                        WidthRequest="180"
+                        Padding="10,10"
+                        WidthRequest="160"
                         HorizontalOptions="Center"/>
             </HorizontalStackLayout>
 
