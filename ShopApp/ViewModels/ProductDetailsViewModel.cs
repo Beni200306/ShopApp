@@ -20,5 +20,14 @@ namespace ShopApp.ViewModels
         {
             Shell.Current.GoToAsync("//TabBar/MainPage/Productpage");
         }
+        [RelayCommand]
+        public void Edit()
+        {
+            var param = new ShellNavigationQueryParameters { { 
+                "Product", Product
+                } };
+            Shell.Current.GoToAsync("//TabBar/AddNew/ProductEditPage",param);
+        }
+
     }
 }

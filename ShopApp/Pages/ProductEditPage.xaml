@@ -4,21 +4,22 @@
              xmlns:vm="clr-namespace:ShopApp.ViewModels"
              x:DataType="vm:ProductEditViewModel"
              x:Class="ShopApp.Pages.ProductEditPage"
-             Title="Product Edit Page">
+             Title="Szerkesztés">
     
     <VerticalStackLayout>
-        <Grid RowDefinitions="50,50,50" ColumnDefinitions="*,*" Margin="15">
-            <Entry Placeholder="name" Text="{Binding EditedProduct.Name}"></Entry>
-            <Entry Placeholder="Description" Text="{Binding EditedProduct.Description}" Grid.Column="1"></Entry>
-            <Entry Placeholder="Price" Text="{Binding EditedProduct.Price}" Keyboard="Numeric" Grid.Row="1"></Entry>
-            <Entry Placeholder="Quantity" Text="{Binding EditedProduct.Quantity}" Keyboard="Numeric" Grid.Column="1" Grid.Row="1"></Entry>
-            <Entry Placeholder="ImgPath" Text="{Binding EditedProduct.ImageFile}" Grid.Row="2" ></Entry>
+        <Grid RowDefinitions="50,50,80" ColumnDefinitions="*,*" Margin="20">
+            <Entry Placeholder="Név" Text="{Binding EditedProduct.Name}" Grid.ColumnSpan="2"></Entry>
+            <Entry Placeholder="Ár" Text="{Binding EditedProduct.Price}" Keyboard="Numeric" Grid.Row="1"></Entry>
+            <Entry Placeholder="Darab" Text="{Binding EditedProduct.Quantity}" Keyboard="Numeric" Grid.Column="1" Grid.Row="1"></Entry>
+            <Editor Placeholder="Leírás" Text="{Binding EditedProduct.Description}" Grid.ColumnSpan="2" Grid.Row="2"></Editor>
+            
         </Grid>
-        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
-            <Button Text="Save" Command="{Binding AddCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Green"></Button>
-            <Button Text="Clear" Command="{Binding CancelCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="Crimson"></Button>
-
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20" Margin="15">
+            <Button Text="Save" Command="{Binding AddCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="MediumSeaGreen"></Button>
+            <Button Text="Clear" Command="{Binding CancelCommand}" FontSize="20" WidthRequest="100" HorizontalOptions="Center" BackgroundColor="MediumVioletRed"></Button>
+            
         </HorizontalStackLayout>
-        
+        <Button Text="Pick photo" Command="{Binding PickPhotoCommand}" FontSize="20" WidthRequest="220" HorizontalOptions="Center" BackgroundColor="MediumPurple"></Button>
+
     </VerticalStackLayout>
 </ContentPage>

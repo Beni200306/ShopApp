@@ -4,16 +4,16 @@
              xmlns:model="clr-namespace:ShopApp.Models"
              xmlns:vm="clr-namespace:ShopApp.ViewModels"
              x:Class="ShopApp.Pages.ProductsPage"
-             Title="Products Page"
+             Title="Termékek"
              x:DataType="vm:ProductsViewModel"
              Loaded="OnLoad">
     <VerticalStackLayout>
         
         
-        <HorizontalStackLayout Spacing="20" HorizontalOptions="Center">
-            <Button Text="Details" BackgroundColor="Green" FontSize="14" Margin="20" Command="{Binding DetailsCommand}"></Button>
-            <Button Text="Update" BackgroundColor="Orange" FontSize="14" Margin="20" Command="{Binding EditCommand}"></Button>
-            <Button Text="Delete" BackgroundColor="Crimson" FontSize="14" Margin="20" Command="{Binding DeleteCommand}"></Button>
+        <HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+            <Button Text="Részletek" BackgroundColor="Green" FontSize="14" Margin="10" Command="{Binding DetailsCommand}"></Button>
+            <Button Text="Szerkesztés" BackgroundColor="Orange" FontSize="14" Margin="10" Command="{Binding EditCommand}"></Button>
+            <Button Text="Törlés" BackgroundColor="Crimson" FontSize="14" Margin="10" Command="{Binding DeleteCommand}"></Button>
         </HorizontalStackLayout>
         
         

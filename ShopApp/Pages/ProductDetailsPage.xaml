@@ -4,16 +4,19 @@
              xmlns:vm="clr-namespace:ShopApp.ViewModels"
              x:DataType="vm:ProductDetailsViewModel"
              x:Class="ShopApp.Pages.ProductDetailsPage"
-             Title="Product Details Page">
+             Title="Részletek">
 
     <VerticalStackLayout Spacing="20">
-        <Grid RowDefinitions="*,3*" ColumnDefinitions="*,*" ColumnSpacing="20" RowSpacing="20">
-
-            <Label Text="{Binding Product.Name}" FontSize="Large" Grid.Column="1"></Label>
-            <Label Text="{Binding Product.Description}" FontSize="Medium" Grid.Column="1" Grid.Row="1"></Label>
-
-        </Grid>
-        <Button Text="Back to main page" HorizontalOptions="Center" FontSize="Medium" Command="{Binding MainPageCommand}"></Button>
+        <StackLayout Padding="15" Spacing="20">
+            <Image Source="{Binding Product.ImageFile}" HeightRequest="220"/>
+            <Label Text="{Binding Product.Name}" FontAttributes="Bold" FontSize="25"/>
+            <Label Text="{Binding Product.Description}" FontSize="16"/>
+            <Label Text="{Binding Product.Price, StringFormat='Ár: {0}Ft'}" FontSize="16"/>
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="40" Margin="30">
+                <Button Text="Szerkesztés" HorizontalOptions="Center" FontSize="Medium" Command="{Binding EditCommand}"/>
+                <Button Text="Kezdőlap" HorizontalOptions="Center" FontSize="Medium" Command="{Binding MainPageCommand}"/>
+            </HorizontalStackLayout>
+        </StackLayout>
     </VerticalStackLayout>
     
 </ContentPage>
